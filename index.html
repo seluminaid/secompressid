@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1D4ED8" id="browserThemeColor">
 <title>SeCompress — Compress. Simple. Done.</title>
+
+<link rel="icon" type="image/png" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+
+<meta property="og:image" content="https://seluminaid.github.io/secompressid/logo.jpg">
+<meta name="twitter:image" content="https://seluminaid.github.io/secompressid/logo.jpg">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "name": "SeCompress",
+ "url": "https://seluminaid.github.io/secompressid/",
+ "image": "https://seluminaid.github.io/secompressid/logo.jpg"
+}
+</script>
+
 <meta name="description" content="Reduce file size quickly without the hassle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +88,15 @@ progress{width:100%;height:10px;accent-color:var(--bl);margin-bottom:12px}
 .stats span{display:block;color:var(--dim);font-size:.9rem}
 .stats b{font:800 1.5rem var(--fd)}
 #resReduced{color:var(--ok)}
-#previewAfter{display:block;max-width:100%;max-height:320px;margin:0 auto 16px;border-radius:14px;object-fit:contain}
+.cmp{position:relative;width:100%;margin:0 auto 6px;border-radius:14px;overflow:hidden;background:var(--sf2);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--p:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+#cmpAfter{clip-path:inset(0 0 0 var(--p))}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.cmp-line::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38' fill='none' stroke='%231D4ED8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 12l-6 7 6 7M23 12l6 7-6 7'/%3E%3C/svg%3E")}
+#cmpRange:focus-visible~.cmp-line::after{outline:3px solid var(--bl);outline-offset:2px}
+.cmp-tag{position:absolute;bottom:10px;padding:3px 10px;border-radius:99px;background:rgba(11,27,58,.72);color:#fff;font-size:.78rem;font-weight:700;pointer-events:none}
+.cmp-tag.l{left:10px}.cmp-tag.r{right:10px}
+.cmp-hint{margin:0 0 16px;text-align:center;color:var(--dim);font-size:.88rem}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts .btn{flex:1 1 160px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
@@ -127,6 +152,36 @@ dialog p{color:var(--dim)}
   .footer-bottom-in { flex-direction: row; justify-content: space-between; text-align: left; }
   .footer-top { display: inline; }
 }
+.presets{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.chip{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.chip b{font:700 .95rem var(--fd)}
+.chip small{color:var(--dim);font-size:.76rem;line-height:1.3}
+.chip:hover{border-color:var(--bl)}
+.chip[aria-pressed=true]{border-color:var(--bl);background:var(--soft)}
+.chip[aria-pressed=true] b{color:var(--bl)}
+@media (min-width:1000px){
+  .wrap{padding:0 32px}
+  .hero{padding-top:64px;padding-bottom:36px}
+  #workSection:not([hidden]){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:40px;align-items:start;padding:32px}
+  #workSection .fi{grid-column:1;grid-row:1 / span 3;flex-direction:column;align-items:stretch;margin:0;gap:18px}
+  #workSection .fi img{width:100%;height:auto;max-height:340px;aspect-ratio:4/3}
+  #pdfNotice{grid-column:1;grid-row:4}
+  #options{grid-column:2;grid-row:1 / span 3}
+  #progressBox{grid-column:2;grid-row:4}
+  #resultSection:not([hidden]){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:40px;align-content:start;padding:32px}
+  #resultSection>h2{grid-column:1 / -1;margin-bottom:18px}
+  #resultSection>.cmp,#resultSection>.cmp-hint{grid-column:1}
+  #resultSection>.cmp{grid-row:2 / span 4;align-self:start;margin:0}
+  #resultSection>.cmp-hint{grid-row:6;margin:8px 0 0}
+  #resultSection>.stats,#resultSection>.note,#resultSection>.acts{grid-column:2}
+  #resultSection>.stats{grid-row:2;grid-template-columns:1fr;gap:0;margin:0 0 16px;align-self:start}
+  .stats>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}
+  .stats b{font-size:1.4rem}
+  #resultSection>.note{grid-row:3}
+  #resultSection>.acts{grid-row:4;flex-direction:column}
+  #resultSection>.acts .btn{flex:0 0 auto}
+  .hist{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+}
 </style>
 <script data-goatcounter="https://seluminaid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -181,6 +236,12 @@ dialog p{color:var(--dim)}
         </fieldset>
         <div class="fld">
           <label for="targetSize">Target Size</label>
+          <div id="presets" class="presets" role="group" data-i18n-aria="pr_aria">
+            <button type="button" class="chip" data-kb="100" aria-pressed="false"><b>100 KB</b><small data-i18n="pr_100">ID photo, forms</small></button>
+            <button type="button" class="chip" data-kb="200" aria-pressed="false"><b>200 KB</b><small data-i18n="pr_200">Job and school portals</small></button>
+            <button type="button" class="chip" data-kb="500" aria-pressed="false"><b>500 KB</b><small data-i18n="pr_500">Documents</small></button>
+            <button type="button" class="chip" data-kb="1024" aria-pressed="false"><b>1 MB</b><small data-i18n="pr_1000">Email</small></button>
+          </div>
           <select id="targetSize">
             <option value="auto" data-i18n="t_auto">Auto (follow level)</option>
             <option value="5242880">5 MB</option>
@@ -211,7 +272,15 @@ dialog p{color:var(--dim)}
         <div><span>Reduced</span><b id="resReduced"></b></div>
       </div>
       <p id="resNote" class="note" hidden></p>
-      <img id="previewAfter" alt="">
+      <div id="cmp" class="cmp" hidden>
+        <img id="cmpBefore" alt="">
+        <img id="cmpAfter" alt="">
+        <span class="cmp-tag l" data-i18n="cmp_before">Original</span>
+        <span class="cmp-tag r" data-i18n="cmp_after">Compressed</span>
+        <input id="cmpRange" class="sr" type="range" min="0" max="100" step="1" value="50">
+        <span class="cmp-line"></span>
+      </div>
+      <p id="cmpHint" class="cmp-hint" data-i18n="cmp_hint" hidden>Drag the line to compare the original and the compressed result.</p>
       <div class="acts">
         <a id="downloadBtn" class="btn" href="#" download>Download File</a>
         <button id="resetBtn" class="btn ghost" type="button">Compress Another</button>
@@ -370,6 +439,9 @@ const I18N = {
     err_process: 'This file cannot be processed. Try another file.',
     err_canvas: 'This browser does not support image compression. Try a newer browser.',
     err_target: 'Enter a valid target size.',
+    cmp_before: 'Original', cmp_after: 'Compressed', cmp_aria: 'Compare original and compressed',
+    cmp_hint: 'Drag the line to compare the original and the compressed result.',
+    pr_aria: 'Quick target sizes', pr_100: 'ID photo, forms', pr_200: 'Job and school portals', pr_500: 'Documents', pr_1000: 'Email',
     cancelled: 'Process cancelled.',
     compressing: 'Compressing...',
     note_small: 'This file is already small, so the result is not smaller than the original.',
@@ -405,6 +477,9 @@ const I18N = {
     err_process: 'File ini tidak dapat diproses. Coba file lain.',
     err_canvas: 'Browser ini belum mendukung kompresi gambar. Coba browser yang lebih baru.',
     err_target: 'Masukkan ukuran target yang valid.',
+    cmp_before: 'Asli', cmp_after: 'Hasil', cmp_aria: 'Bandingkan gambar asli dan hasil kompresi',
+    cmp_hint: 'Geser garis untuk membandingkan gambar asli dan hasil kompresi.',
+    pr_aria: 'Target ukuran cepat', pr_100: 'Pas foto, formulir', pr_200: 'Portal kerja dan sekolah', pr_500: 'Dokumen', pr_1000: 'Email',
     cancelled: 'Proses dibatalkan.',
     compressing: 'Mengompres...',
     note_small: 'File ini sudah cukup kecil, hasil kompresi tidak lebih kecil dari aslinya.',
@@ -426,6 +501,8 @@ function applyLang() {
   document.documentElement.lang = currentLang;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $('langBtn').textContent = currentLang.toUpperCase();
+  $('cmpRange').setAttribute('aria-label', t('cmp_aria'));
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   $('copyrightText').textContent = '© ' + new Date().getFullYear() + ' SeCompress. All rights reserved.';
   if (state.busyShown) $('status').textContent = t('compressing');
   renderHistory();
@@ -496,7 +573,10 @@ function resetWork() {
   $('resultSection').hidden = true;
   $('progressBox').hidden = true;
   $('previewBefore').removeAttribute('src');
-  $('previewAfter').removeAttribute('src');
+  $('cmpBefore').removeAttribute('src');
+  $('cmpAfter').removeAttribute('src');
+  $('cmp').hidden = true;
+  $('cmpHint').hidden = true;
 }
 
 function handleFileSelect(file) {
@@ -662,6 +742,30 @@ function getLevel() {
   return checked ? checked.value : 'medium';
 }
 
+function updatePresets() {
+  const target = getTarget();
+  document.querySelectorAll('#presets .chip').forEach((chip) => {
+    const on = target !== null && target !== false && target === Number(chip.dataset.kb) * 1024;
+    chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function applyPreset(kb) {
+  const bytes = kb * 1024;
+  const select = $('targetSize');
+  const hasOption = Array.prototype.some.call(select.options, (o) => o.value === String(bytes));
+  if (hasOption) {
+    select.value = String(bytes);
+    $('customWrap').hidden = true;
+  } else {
+    select.value = 'custom';
+    $('customWrap').hidden = false;
+    $('customValue').value = String(kb);
+    $('customUnit').value = '1024';
+  }
+  updatePresets();
+}
+
 function getTarget() {
   const v = $('targetSize').value;
   if (v === 'auto') return null;
@@ -688,6 +792,43 @@ function outputName(file, type) {
   return (file.name.replace(/\.[^.]+$/, '') || 'file') + '-compressed.' + EXT_OUT[type];
 }
 
+
+function setCompare(pct) {
+  const v = Math.min(100, Math.max(0, pct));
+  $('cmp').style.setProperty('--p', v + '%');
+  $('cmpRange').value = String(Math.round(v));
+}
+
+function fitCompare() {
+  const img = $('cmpBefore');
+  if (!img.naturalWidth || !img.naturalHeight) return;
+  const maxH = window.matchMedia('(min-width: 1000px)').matches ? 500 : 420;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const box = $('cmp');
+  box.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+  box.style.maxWidth = Math.round(maxH * ratio) + 'px';
+}
+
+function initCompare() {
+  const box = $('cmp');
+  let dragging = false;
+  const move = (e) => {
+    const r = box.getBoundingClientRect();
+    if (r.width > 0) setCompare(((e.clientX - r.left) / r.width) * 100);
+  };
+  box.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    try { box.setPointerCapture(e.pointerId); } catch (err) {}
+    move(e);
+  });
+  box.addEventListener('pointermove', (e) => { if (dragging) move(e); });
+  const stop = () => { dragging = false; };
+  box.addEventListener('pointerup', stop);
+  box.addEventListener('pointercancel', stop);
+  $('cmpRange').addEventListener('input', (e) => setCompare(Number(e.target.value)));
+  $('cmpBefore').addEventListener('load', fitCompare);
+}
+
 function showResult(file, result, target) {
   const orig = file.size;
   const comp = result.blob.size;
@@ -702,8 +843,14 @@ function showResult(file, result, target) {
   $('resReduced').textContent = calculateReduction(orig, comp) + '%';
   $('resNote').textContent = notes.join(' ');
   $('resNote').hidden = notes.length === 0;
-  $('previewAfter').hidden = result.type === 'application/pdf';
-  if (result.type !== 'application/pdf') $('previewAfter').src = state.afterUrl;
+  const showCmp = result.type !== 'application/pdf' && !!state.beforeUrl;
+  $('cmp').hidden = !showCmp;
+  $('cmpHint').hidden = !showCmp;
+  if (showCmp) {
+    setCompare(50);
+    $('cmpBefore').src = state.beforeUrl;
+    $('cmpAfter').src = state.afterUrl;
+  }
   $('downloadBtn').href = state.afterUrl;
   $('downloadBtn').download = outputName(file, result.type);
   $('resultSection').hidden = false;
@@ -851,12 +998,19 @@ function init() {
   });
   $('targetSize').addEventListener('change', (e) => {
     $('customWrap').hidden = e.target.value !== 'custom';
+    updatePresets();
+  });
+  $('customValue').addEventListener('input', updatePresets);
+  $('customUnit').addEventListener('change', updatePresets);
+  document.querySelectorAll('#presets .chip').forEach((chip) => {
+    chip.addEventListener('click', () => applyPreset(Number(chip.dataset.kb)));
   });
   $('compressBtn').addEventListener('click', runCompression);
   $('cancelBtn').addEventListener('click', cancelCompression);
   $('resetBtn').addEventListener('click', resetAll);
   $('clearHistoryBtn').addEventListener('click', clearHistory);
   initLang();
+  initCompare();
 }
 
 init();
